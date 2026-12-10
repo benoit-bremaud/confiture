@@ -36,7 +36,7 @@ services:
   whisper:
     # Speech-to-text for the Yuki pipeline (Wyoming; sherpa-onnx or faster-whisper backends) (#18).
     # 3.8.1, pinned by the multi-arch index digest (docker-hardening).
-    image: rhasspy/wyoming-whisper:3.8.1@sha256:ba6fcb6056ebe237d15a325381763a80af2fc8fcedaa04f6a714a7375eb20d80
+    image: rhasspy/wyoming-whisper:3.11.1@sha256:c47201a3780a7561284006f2380340ece0f9386cfd88f6d758f2018ed24fdd6d
     container_name: confiture-whisper
     restart: unless-stopped
     # Non-root; the whisper folder must belong to this uid (see README.md).
