@@ -69,7 +69,7 @@ services:
   satellite:
     # Linux Voice Assistant: streams the USB microphone to Home Assistant (ESPHome API).
     # 1.1.18, pinned by the multi-arch index digest (docker-hardening).
-    image: ghcr.io/ohf-voice/linux-voice-assistant:1.1.18@sha256:089f321a4e7408c61fbcd1ec691eb073961be022d651139f32b0dbead9b2af58
+    image: ghcr.io/ohf-voice/linux-voice-assistant:2.2.1@sha256:122c6ebf06f7329211c17c19a79d610167e46b75335be60906277368362aa4b9
     container_name: confiture-satellite
     restart: unless-stopped
     # Runs as the owner of the PipeWire session it talks to (see README.md).
