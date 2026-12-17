@@ -509,3 +509,22 @@
   (long LLM answer, TTS stream opened before the intent ended) stayed in "playing" without an
   error; not reproduced, to watch.
 - The 3B model answered that bananas are orange (ADR-0004, GPU host).
+
+## 2026-12-17 — Stuck-satellite watch closed, debug logging removed (#31)
+
+- Debug logs on the Pi 5 (`ENABLE_DEBUG=1`, left on since 2026-10-30 to catch a recurrence) cover
+  2026-11-11 to 2026-11-16 and today only; older lines were lost with a container recreate.
+  Satellite, whisper and nest-relay were stopped on 2026-11-16 at 19:50 UTC (exit 137, not OOM,
+  origin unknown) and stayed down until a home-assistant chat restarted them today. Every TTS
+  playback found ended with `end-file` (eof); no stuck run.
+- Owner choice (MCDA, child experience 30, evidence 25, ops debt 25, simplicity 20): remove the
+  debug flag and close #31 as not reproduced (415/500) over keeping it open as a watch (370) and a
+  new reproduction session with debug on (260, would clash with a home-assistant chat restarting
+  the satellite today).
+- `ENABLE_DEBUG` removed from the Pi 5 compose file (backup `~/compose.yaml.bak31` on the Pi 5),
+  satellite recreated: connected to Home Assistant, nest-relay reconnected.
+- If it recurs: set `ENABLE_DEBUG: "1"` again and look for the last `Playing 1 URL(s): http`
+  without a following `_on_end_file`.
+- Spoken test deferred (owner away from home, owner choice MCDA 400 vs 395 for waiting): it runs
+  with the proof of the next brick (alert when the voice pipeline goes down), which stops and
+  restarts the satellite with the owner at home.
