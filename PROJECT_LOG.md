@@ -557,3 +557,8 @@
   parts down; 8 Should fixed (diagram conventions and UC9 trace, `rm -sf` instead of `down`,
   runbook commands, recovery wait capped at 12 h, satellite reboot recovery still to prove), 1 (the docker-hardening `restart:` default) handed to
   agents-skills by brief.
+- Deployed on the Pi 5 without a recreate (owner choice, MCDA 470 over `up -d` 350):
+  `docker update --restart always` on the four containers, compose file copied (backup
+  `~/confiture-pi5/compose.yaml.bak42` there); start times unchanged. The next `up -d` will
+  recreate them once (config hash). The Home Assistant alert waits for the home-assistant
+  repository, then the live stop-and-restart proof with the owner at home.
