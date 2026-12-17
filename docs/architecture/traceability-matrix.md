@@ -10,7 +10,7 @@
 | UC6 | Mute the microphones | REQ-5 → UC6, REQ-19 → UC6 | — | — | — | planned |
 | UC7 | Train a custom wake word | — | — | — | — | planned |
 | UC8 | Enrol a node | REQ-1 → UC8 | — | — | — | planned |
-| UC9 | Check node health | — | — | — | — | planned |
+| UC9 | Check node health | — | [06-sequence](diagrams/voice-assistant/06-sequence-voice-down-alert.md) (voice pipeline, #42) | `restart: always` (Pi 5 compose), Home Assistant probes + alert (home-assistant repository) | live stop-and-restart proof (pending) | partial: voice pipeline |
 | UC10 | Check the weather | — | — | — | — | planned |
 | UC11 | Play music | REQ-3 → UC11, REQ-7 → UC11 | — | — | — | planned |
 | UC12 | Look around remotely | REQ-13 → UC12 | [01-sequence](diagrams/pan-tilt-camera/01-sequence-aim-and-look.md) | `pi3cam` agent | `pi3cam/tests` | iteration 1 |
