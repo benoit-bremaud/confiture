@@ -1,6 +1,9 @@
 # Voice services for the Yuki pipeline next to Home Assistant on the Pi 5: Piper text-to-speech
 # (ADR-0006), speech-to-text and the microphone satellite (ADR-0008).
 # Run from this folder on the Pi 5: docker compose -p confiture up -d
+# Every service uses `restart: always`: a container stopped through the Docker API comes back at
+# the next reboot or Docker daemon restart (#42); `docker compose -p confiture down` still stops
+# it for good.
 name: confiture
 
 services:
@@ -8,7 +11,7 @@ services:
     # 2.5.2, pinned by the multi-arch index digest (docker-hardening).
     image: rhasspy/wyoming-piper:2.5.2@sha256:7d39aafac409c2b6b09d999ed04d84c311d632e558b35baa60fad6aac722af7a
     container_name: confiture-piper
-    restart: unless-stopped
+    restart: always
     # Non-root; the data folder must belong to this uid (see README.md).
     user: "${PI5_UID:-1000}:${PI5_GID:-1000}"
     cap_drop: [ALL]
@@ -38,7 +41,7 @@ services:
     # 3.8.1, pinned by the multi-arch index digest (docker-hardening).
     image: rhasspy/wyoming-whisper:3.8.1@sha256:ba6fcb6056ebe237d15a325381763a80af2fc8fcedaa04f6a714a7375eb20d80
     container_name: confiture-whisper
-    restart: unless-stopped
+    restart: always
     # Non-root; the whisper folder must belong to this uid (see README.md).
     user: "${PI5_UID:-1000}:${PI5_GID:-1000}"
     cap_drop: [ALL]
@@ -71,7 +74,7 @@ services:
     # 1.1.18, pinned by the multi-arch index digest (docker-hardening).
     image: ghcr.io/ohf-voice/linux-voice-assistant:1.1.18@sha256:089f321a4e7408c61fbcd1ec691eb073961be022d651139f32b0dbead9b2af58
     container_name: confiture-satellite
-    restart: unless-stopped
+    restart: always
     # Runs as the owner of the PipeWire session it talks to (see README.md).
     user: "${PI5_UID:-1000}:${PI5_GID:-1000}"
     group_add: [audio]
@@ -100,14 +103,15 @@ services:
       - ./satellite/configuration:/app/configuration
       - ./satellite/local:/app/local
       - /run/user/${PI5_UID:-1000}/pulse:/run/user/${PI5_UID:-1000}/pulse
-    # The image ships its own HEALTHCHECK.
+    # The image ships no HEALTHCHECK: Home Assistant sees the satellite `unavailable` when its
+    # ESPHome connection drops, and alerts after 2 minutes (#42, see README.md).
 
   nest-relay:
     # Speaks the satellite's replies on the Nest Mini through script.yuki_speak (#18).
     build: ./nest-relay
     image: confiture-nest-relay:local
     container_name: confiture-nest-relay
-    restart: unless-stopped
+    restart: always
     user: "${PI5_UID:-1000}:${PI5_GID:-1000}"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

@@ -530,3 +530,25 @@
   drops a log flag); the stop-and-restart proof of #42 exercises the satellite again.
 - If it recurs: set `ENABLE_DEBUG: "1"` again and look for the last `Playing 1 URL(s): http`
   without a following `_on_end_file`.
+
+## 2026-12-17 — Voice pipeline down alert (#42)
+
+- Checked on the Pi 5: the satellite entity goes `unavailable` in under a second when its
+  container stops, but `stt.faster_whisper` stays `unknown` while whisper is down (Wyoming checks
+  its server only at setup). The satellite image has no HEALTHCHECK (the compose comment said
+  otherwise). The Pi rebooted on 2026-11-27: the 2026-11 stop came through the Docker API, and
+  `unless-stopped` kept the containers down across that reboot.
+- Owner choice (MCDA, coverage 30, survives the watcher's failure 15, simplicity 25, fit with the
+  home-assistant supervision 15, security 15): Home Assistant only, satellite `unavailable` or a
+  Wyoming `describe` probe of whisper or Piper failing for 2 minutes → phone push, then a recovery
+  push (415/500), over a Docker-state timer publishing to MQTT (335) and Uptime Kuma (200: its
+  bridge network cannot reach the loopback ports without the Docker socket).
+- Owner choice (reboot recovery 50, respect of an intentional stop 30, simplicity 20):
+  `restart: always` on the four services (440) over `unless-stopped` (300).
+- Delivery (MCDA 440 vs 230): the probes (`command_line`, YAML-only) and the automation go to the
+  home-assistant repository as a level-1 supervision check, by brief to its chat; this repository
+  holds the sequence diagram `06-sequence-voice-down-alert.md`, the restart policy and the README.
+  The probe was run from the Home Assistant container: `on` for 10300 and 10200, `off` for a
+  closed port.
+- The satellite's `zeroconf` `igmp_max_memberships` warnings are harmless: the limit (20) is hit on
+  the Docker bridges and Tailscale only; documented in the README, no change.

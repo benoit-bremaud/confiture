@@ -142,3 +142,22 @@ An Assist pipeline returns its audio to the satellite, and the Pi 5 has no speak
   `spoken (200)` after each answer.
 - Host networking: the relay listens on nothing and reaches the loopback ports of the
   satellite and Home Assistant.
+
+## Voice pipeline down alert
+
+On 2026-11-16 the satellite, whisper and nest-relay were stopped through the Docker API and
+Yuki stayed deaf for a month (#42). Two safeguards now
+([`06-sequence-voice-down-alert.md`](../../docs/architecture/diagrams/voice-assistant/06-sequence-voice-down-alert.md)):
+
+- `restart: always` on every service: a stopped container comes back at the next reboot or
+  Docker daemon restart. To keep one down on purpose, use `docker compose -p confiture down`
+  (or `rm`), not `stop`.
+- Home Assistant pushes an alert to the owner's phone when the satellite entity stays
+  `unavailable`, or a Wyoming probe of whisper (`127.0.0.1:10300`) or Piper (`10200`) fails,
+  for 2 minutes, then a recovery push. The probes and the automation are Home Assistant config,
+  delivered by the home-assistant repository (supervision level 1). nest-relay is not watched.
+
+The satellite logs `zeroconf` warnings about `net.ipv4.igmp_max_memberships` at start: on host
+networking it joins the mDNS group on every interface, and the default limit (20) is reached on
+the Docker bridges and Tailscale. Harmless: the LAN interface joins, and Home Assistant reaches
+the satellite on `127.0.0.1` without discovery.
