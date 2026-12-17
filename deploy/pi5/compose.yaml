@@ -2,8 +2,8 @@
 # (ADR-0006), speech-to-text and the microphone satellite (ADR-0008).
 # Run from this folder on the Pi 5: docker compose -p confiture up -d
 # Every service uses `restart: always`: a container stopped through the Docker API comes back at
-# the next reboot or Docker daemon restart (#42); `docker compose -p confiture down` still stops
-# it for good.
+# the next reboot or Docker daemon restart (#42); to keep one down, remove it
+# (`docker compose -p confiture rm -sf <service>`).
 name: confiture
 
 services:
@@ -104,7 +104,7 @@ services:
       - ./satellite/local:/app/local
       - /run/user/${PI5_UID:-1000}/pulse:/run/user/${PI5_UID:-1000}/pulse
     # The image ships no HEALTHCHECK: Home Assistant sees the satellite `unavailable` when its
-    # ESPHome connection drops, and alerts after 2 minutes (#42, see README.md).
+    # ESPHome connection drops; the down alert (#42, see README.md) builds on that.
 
   nest-relay:
     # Speaks the satellite's replies on the Nest Mini through script.yuki_speak (#18).

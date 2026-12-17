@@ -546,9 +546,13 @@
 - Owner choice (reboot recovery 50, respect of an intentional stop 30, simplicity 20):
   `restart: always` on the four services (440) over `unless-stopped` (300).
 - Delivery (MCDA 440 vs 230): the probes (`command_line`, YAML-only) and the automation go to the
-  home-assistant repository as a level-1 supervision check, by brief to its chat; this repository
+  home-assistant repository as a device-level supervision check, by brief to its chat; this repository
   holds the sequence diagram `06-sequence-voice-down-alert.md`, the restart policy and the README.
   The probe was run from the Home Assistant container: `on` for 10300 and 10200, `off` for a
   closed port.
 - The satellite's `zeroconf` `igmp_max_memberships` warnings are harmless: the limit (20) is hit on
   the Docker bridges and Tailscale only; documented in the README, no change.
+- Local review (adversarial, round 1): 1 Must fixed — a part already down when Home Assistant
+  starts never fires a state trigger, so the alert also runs 3 minutes after start and lists the
+  parts down; 9 Should fixed (diagram conventions and UC9 trace, `rm -sf` instead of `down`,
+  runbook commands, recovery wait capped at 12 h, satellite reboot recovery still to prove).

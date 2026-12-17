@@ -146,16 +146,25 @@ An Assist pipeline returns its audio to the satellite, and the Pi 5 has no speak
 ## Voice pipeline down alert
 
 On 2026-11-16 the satellite, whisper and nest-relay were stopped through the Docker API and
-Yuki stayed deaf for a month (#42). Two safeguards now
+Yuki stayed deaf for a month (#42). Two safeguards
 ([`06-sequence-voice-down-alert.md`](../../docs/architecture/diagrams/voice-assistant/06-sequence-voice-down-alert.md)):
 
-- `restart: always` on every service: a stopped container comes back at the next reboot or
-  Docker daemon restart. To keep one down on purpose, use `docker compose -p confiture down`
-  (or `rm`), not `stop`.
-- Home Assistant pushes an alert to the owner's phone when the satellite entity stays
+- `restart: always` on every service: a stopped container should come back at the next reboot
+  or Docker daemon restart. To keep one down on purpose, remove it
+  (`docker compose -p confiture rm -sf <service>`), do not just `stop` it.
+- Home Assistant pushes an alert to the maintainer's phone when the satellite entity stays
   `unavailable`, or a Wyoming probe of whisper (`127.0.0.1:10300`) or Piper (`10200`) fails,
-  for 2 minutes, then a recovery push. The probes and the automation are Home Assistant config,
-  delivered by the home-assistant repository (supervision level 1). nest-relay is not watched.
+  for 2 minutes (or 3 minutes after Home Assistant starts), then a recovery push. The probes and
+  the automation are Home Assistant config, delivered by the home-assistant repository (pending
+  there). nest-relay is not watched.
+
+On a "Yuki voice down" push, on the Pi 5, from this folder:
+
+```sh
+docker compose -p confiture ps -a                         # which one is down, its exit code
+docker compose -p confiture logs --tail 50 <service>
+docker compose -p confiture up -d                         # start what is missing
+```
 
 The satellite logs `zeroconf` warnings about `net.ipv4.igmp_max_memberships` at start: on host
 networking it joins the mDNS group on every interface, and the default limit (20) is reached on
