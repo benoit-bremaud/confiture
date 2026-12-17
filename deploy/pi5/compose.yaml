@@ -1,8 +1,8 @@
 # Voice services for the Yuki pipeline next to Home Assistant on the Pi 5: Piper text-to-speech
 # (ADR-0006), speech-to-text and the microphone satellite (ADR-0008).
 # Run from this folder on the Pi 5: docker compose -p confiture up -d
-# Every service uses `restart: always`: a container stopped through the Docker API comes back at
-# the next reboot or Docker daemon restart (#42); to keep one down, remove it
+# Every service uses `restart: always`: a container stopped through the Docker API should come
+# back at the next reboot or Docker daemon restart (#42, not yet proven for the satellite); to keep one down, remove it
 # (`docker compose -p confiture rm -sf <service>`).
 name: confiture
 

@@ -554,5 +554,6 @@
   the Docker bridges and Tailscale only; documented in the README, no change.
 - Local review (adversarial, round 1): 1 Must fixed — a part already down when Home Assistant
   starts never fires a state trigger, so the alert also runs 3 minutes after start and lists the
-  parts down; 9 Should fixed (diagram conventions and UC9 trace, `rm -sf` instead of `down`,
-  runbook commands, recovery wait capped at 12 h, satellite reboot recovery still to prove).
+  parts down; 8 Should fixed (diagram conventions and UC9 trace, `rm -sf` instead of `down`,
+  runbook commands, recovery wait capped at 12 h, satellite reboot recovery still to prove), 1 (the docker-hardening `restart:` default) handed to
+  agents-skills by brief.
