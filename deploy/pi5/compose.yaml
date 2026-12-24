@@ -9,7 +9,7 @@ name: confiture
 services:
   piper:
     # 2.5.2, pinned by the multi-arch index digest (docker-hardening).
-    image: rhasspy/wyoming-piper:2.5.2@sha256:7d39aafac409c2b6b09d999ed04d84c311d632e558b35baa60fad6aac722af7a
+    image: rhasspy/wyoming-piper:2.5.7@sha256:c20e2b4db66e4deafab706bc9200243f6848e87d42e17aa9c7c22b7f8b9d7020
     container_name: confiture-piper
     restart: always
     # Non-root; the data folder must belong to this uid (see README.md).
